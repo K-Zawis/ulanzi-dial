@@ -1,13 +1,13 @@
-# Ulanzi Dial D100H — acceso de usuario a evdev y uinput.
+# Ulanzi Dial D100H: user access to evdev and uinput.
 #
-# El dial se anuncia por BT como HID y crea nodos /dev/input/event*.
-# VID/PID FFF1:0082 es un placeholder genérico de Ulanzi, así que la regla
-# filtra por nombre del dispositivo, no por VID/PID.
+# The dial announces itself over Bluetooth as an HID device and creates
+# /dev/input/event* nodes. VID/PID FFF1:0082 is a generic Ulanzi
+# placeholder, so the rule matches on the device name, not on VID/PID.
 #
-# uaccess da acceso al usuario con sesión activa en el seat.
+# uaccess grants access to the user with the active session on the seat.
 
-# Nodos de entrada del dial (teclado, ratón y sensores ABS_MISC)
+# The dial's input nodes (keyboard, mouse and ABS_MISC sensors)
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Ulanzi Dial*", TAG+="uaccess"
 
-# Dispositivo virtual uinput (salida de acciones: volumen, atajos, scroll…)
+# The uinput virtual device (action output: volume, shortcuts, scroll…)
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
